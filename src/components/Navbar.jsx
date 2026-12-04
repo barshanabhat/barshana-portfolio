@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { navLinks, personalInfo } from '../data/portfolioData.js'
+import Logo from './Logo.jsx'
 import ThemeToggle from './ui/ThemeToggle.jsx'
 
 const NAVBAR_HEIGHT = 72
@@ -189,12 +190,12 @@ function Navbar({ theme, toggleTheme }) {
     >
       <div className="navbar-inner">
         <a
-          className="navbar-brand font-display text-lg font-bold tracking-tight text-foreground"
+          className="navbar-brand"
           href="#home"
-          aria-label={`${personalInfo.initials}. Go to Home`}
+          aria-label={`${personalInfo.name} logo. Go to Home`}
           onClick={() => handleNavigation('#home')}
         >
-          {personalInfo.initials}<span className="text-button">.</span>
+          <Logo variant="navbar" />
         </a>
 
         <nav

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BriefcaseBusiness } from 'lucide-react'
+import { ArrowUpRight, BriefcaseBusiness, Globe } from 'lucide-react'
 import { portfolioData } from '../data/portfolioData.js'
 
 function Experience() {
@@ -8,17 +8,23 @@ function Experience() {
     () => typeof IntersectionObserver === 'undefined',
   )
   const { experience, experienceSkills } = portfolioData
-  const totalMonths = experience.reduce(
+  const internshipsWithKnownDuration = experience.filter(
+    ({ employmentType, durationMonths }) =>
+      employmentType === 'Internship' &&
+      Number.isFinite(durationMonths) &&
+      durationMonths > 0,
+  )
+  const totalMonths = internshipsWithKnownDuration.reduce(
     (total, item) => total + item.durationMonths,
     0,
   )
   const institutionCount = new Set(
-    experience.map(({ organization }) => organization),
+    internshipsWithKnownDuration.map(({ organization }) => organization),
   ).size
   const summaryStats = [
-    { value: experience.length, label: 'Internships' },
-    { value: totalMonths, label: 'Months of Experience' },
-    { value: institutionCount, label: 'Institutions' },
+    { value: internshipsWithKnownDuration.length, label: 'Past Internships' },
+    { value: totalMonths, label: 'Past Internship Months' },
+    { value: institutionCount, label: 'Past Institutions' },
   ]
 
   useEffect(() => {
@@ -57,7 +63,7 @@ function Experience() {
             <span className="experience-title-accent">THROUGH EXPERIENCE.</span>
           </h2>
           <p className="experience-subtitle">
-            Two internships. A foundation for what comes next.
+            A current internship, alongside two marketing internships.
           </p>
         </header>
 
@@ -72,23 +78,97 @@ function Experience() {
           ))}
         </ul>
 
-        <ol className="experience-timeline" aria-label="Internship experience">
+        <ol className="experience-timeline" aria-label="Professional experience">
           {experience.map((item) => (
-            <li className="experience-timeline-item" key={item.id}>
+            <li
+              className={`experience-timeline-item${item.status === 'Currently Working' ? ' experience-timeline-item-current' : ''}`}
+              key={item.id}
+            >
               <span className="experience-timeline-marker" aria-hidden="true" />
-              <article className="experience-card experience-reveal-item">
+              <article
+                className={`experience-card experience-reveal-item${item.status === 'Currently Working' ? ' experience-card-current' : ''}`}
+              >
                 <div className="experience-card-meta">
-                  <span className="experience-role">{item.role}</span>
-                  <span className="experience-employment-type">
-                    {item.employmentType}
-                  </span>
+                  {item.role && (
+                    <span className="experience-role">{item.role}</span>
+                  )}
+                  {item.employmentType && (
+                    <span className="experience-employment-type">
+                      {item.employmentType}
+                    </span>
+                  )}
+                  {item.status === 'Currently Working' && (
+                    <span className="experience-current-status">
+                      {item.status}
+                    </span>
+                  )}
+                  {item.endDate && !item.duration && (
+                    <span className="experience-current-date">
+                      {item.endDate}
+                    </span>
+                  )}
                 </div>
                 <h3 className="experience-organization">{item.organization}</h3>
-                <p className="experience-description">{item.description}</p>
-                <div className="experience-duration">
-                  <BriefcaseBusiness size={17} strokeWidth={1.8} aria-hidden="true" />
-                  <span>{item.duration}</span>
-                </div>
+                {item.description && (
+                  <p className="experience-description">{item.description}</p>
+                )}
+                {item.duration && (
+                  <div className="experience-duration">
+                    <BriefcaseBusiness size={17} strokeWidth={1.8} aria-hidden="true" />
+                    <span>{item.duration}</span>
+                  </div>
+                )}
+                {item.responsibilities?.length > 0 && (
+                  <div className="experience-responsibilities">
+                    <h4 className="experience-details-title">
+                      Key responsibilities
+                    </h4>
+                    <ul className="experience-responsibilities-list">
+                      {item.responsibilities.map((responsibility) => (
+                        <li key={responsibility}>{responsibility}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {item.skillsDeveloping?.length > 0 && (
+                  <div className="experience-developing-skills">
+                    <h4 className="experience-details-title">
+                      Skills developing
+                    </h4>
+                    <ul className="experience-skill-list experience-current-skill-list">
+                      {item.skillsDeveloping.map((skill) => (
+                        <li className="experience-skill" key={skill}>
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {item.platformUrl && (
+                  <div className="experience-platform-row">
+                    <Globe
+                      className="experience-platform-icon"
+                      size={16}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                    <span className="experience-platform-label">Platform:</span>
+                    <a
+                      className="experience-platform-link"
+                      href={item.platformUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${item.platformName} (opens in a new tab)`}
+                    >
+                      {item.platformName}
+                      <ArrowUpRight
+                        size={15}
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
+                )}
               </article>
             </li>
           ))}

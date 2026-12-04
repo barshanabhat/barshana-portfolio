@@ -1,15 +1,20 @@
 export const personalInfo = {
   name: 'Barshana Bhattarai',
-  initials: 'BB',
   role: 'BIT STUDENT | ASPIRING DEVELOPER | CREATIVE LEARNER',
-  location: 'Nepal',
+  location: 'Kathmandu, Nepal',
+  email: 'barshanabhattarai123@gmail.com',
+  footerRole: 'BIT Student & Aspiring Developer',
+  phone: null,
+  showPhone: false,
   profileImage: '/images/profile.png',
   introduction:
     "I'm a third-year Information Technology student exploring the world of software development, design, and technology. I enjoy learning new skills, building meaningful projects, and turning creative ideas into digital experiences.",
   resumeFile: null,
   socialLinks: {
-    github: null,
-    linkedin: null,
+    instagram: '',
+    linkedin: '',
+    facebook: '',
+    github: 'https://github.com/barshanabhat',
   },
 }
 
@@ -22,6 +27,8 @@ export const navLinks = [
   { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ]
+
+export const footerLinks = navLinks
 
 export const portfolioData = {
   ...personalInfo,
@@ -101,6 +108,38 @@ export const portfolioData = {
   ],
   experience: [
     {
+      id: 'clickbyte-technologies-current',
+      role: 'Sales & Marketing Intern',
+      organization: 'ClickByte Technologies',
+      employmentType: 'Internship',
+      startDate: 'November 2026',
+      endDate: 'Present',
+      duration: 'November 2026 – Present',
+      status: 'Currently Working',
+      platformName: '1500rs.com',
+      platformUrl: 'https://1500rs.com/',
+      responsibilities: [
+        'Handling customer calls and booking inquiries.',
+        'Coordinating hotel reservations through 1500rs.com.',
+        'Assisting with daily operations of the online hotel booking platform.',
+        'Supporting sales and marketing activities.',
+        'Learning about IT systems and technology-driven business operations.',
+      ],
+      skillsDeveloping: [
+        'Sales & Marketing',
+        'Customer Communication',
+        'Digital Platform Operations',
+        'Booking Management',
+        'IT Fundamentals',
+        'Problem Solving',
+        'Teamwork',
+        'Time Management',
+      ],
+      achievements: [],
+      description:
+        'Currently gaining hands-on experience in sales, marketing, customer communication, and digital platform operations. Alongside my responsibilities, I am exploring how technology supports business operations and developing my understanding of the IT industry in a professional working environment.',
+    },
+    {
       id: 'model-institute-marketing-intern',
       role: 'Marketing Intern',
       organization: 'Model Institute of Technology',
@@ -121,13 +160,7 @@ export const portfolioData = {
         'Expanded my practical marketing experience in a professional educational setting while strengthening my interpersonal and collaborative skills.',
     },
   ],
-  experienceSkills: [
-    'Marketing',
-    'Communication',
-    'Teamwork',
-    'Creative Thinking',
-    'Adaptability',
-  ],
+  experienceSkills: ['Creative Thinking', 'Adaptability'],
   education: [
     {
       id: 'bachelor-information-technology',
@@ -224,7 +257,7 @@ export const portfolioData = {
       screenshots: [],
       contribution: '',
       githubUrl: 'https://github.com/barshanabhat/HangoutHub',
-      liveUrl: '',
+      liveUrl: 'https://hangouthub-client-barshana.onrender.com/',
       status: '',
       plannedFeatures: [],
     },

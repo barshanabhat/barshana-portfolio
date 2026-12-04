@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar.jsx'
 import SectionHeading from './components/ui/SectionHeading.jsx'
+import Contact from './sections/Contact.jsx'
 import useTheme from './hooks/useTheme.js'
 import About from './sections/About.jsx'
 import CurrentlyLearning from './sections/CurrentlyLearning.jsx'
@@ -8,6 +9,7 @@ import Experience from './sections/Experience.jsx'
 import Hero from './sections/Hero.jsx'
 import Projects from './sections/Projects.jsx'
 import Skills from './sections/Skills.jsx'
+import Footer from './components/Footer.jsx'
 import { navLinks } from './data/portfolioData.js'
 
 function App() {
@@ -48,6 +50,10 @@ function App() {
               ]
             }
 
+            if (href === '#contact') {
+              return <Contact key={href} />
+            }
+
             return (
               <section
                 key={href}
@@ -66,6 +72,7 @@ function App() {
             )
           })}
       </main>
+      <Footer />
     </>
   )
 }

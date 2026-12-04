@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { ArrowUpRight, X } from 'lucide-react'
+import { ArrowUpRight, Globe, X } from 'lucide-react'
+import { isValidExternalUrl } from '../utils/externalUrl.js'
 import ProjectVisual from './ui/ProjectVisual.jsx'
 
 function ProjectDetail({ title, children }) {
@@ -11,29 +12,26 @@ function ProjectDetail({ title, children }) {
   )
 }
 
-function ProjectLink({ label, linkText, url, unavailableMessage }) {
+function ProjectLink({
+  label,
+  linkText,
+  url,
+  unavailableMessage,
+  Icon = ArrowUpRight,
+}) {
   return (
     <div className="project-link-item">
       <span className="project-link-label">{label}</span>
       {url ? (
         <a href={url} target="_blank" rel="noopener noreferrer">
           {linkText}
-          <ArrowUpRight size={15} aria-hidden="true" />
+          <Icon size={15} aria-hidden="true" />
         </a>
       ) : (
         <span className="project-link-unavailable">{unavailableMessage}</span>
       )}
     </div>
   )
-}
-
-function isValidExternalUrl(url) {
-  try {
-    const parsedUrl = new URL(url)
-    return parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:'
-  } catch {
-    return false
-  }
 }
 
 function ProjectModal({ project, onClose }) {
@@ -208,6 +206,7 @@ function ProjectModal({ project, onClose }) {
               linkText="Visit live demo"
               url={project.liveUrl}
               unavailableMessage="Live project unavailable"
+              Icon={Globe}
             />
           )}
         </section>
