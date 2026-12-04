@@ -7,7 +7,18 @@ function ProjectCard({ project, onOpenProject }) {
       <ProjectVisual project={project} source={project.coverImage} />
       <div className="project-card-content">
         <p className="project-card-number">PROJECT {project.number}</p>
+        {project.status && (
+          <span
+            className="project-status"
+            aria-label={`Project status: ${project.status}`}
+          >
+            {project.status}
+          </span>
+        )}
         <h3>{project.title}</h3>
+        {project.subtitle && (
+          <p className="project-card-subtitle">{project.subtitle}</p>
+        )}
         <p className="project-card-description">{project.description}</p>
 
         {project.technologies.length > 0 && (

@@ -11,13 +11,13 @@ function ProjectDetail({ title, children }) {
   )
 }
 
-function ProjectLink({ label, url, unavailableMessage }) {
+function ProjectLink({ label, linkText, url, unavailableMessage }) {
   return (
     <div className="project-link-item">
       <span className="project-link-label">{label}</span>
       {url ? (
         <a href={url} target="_blank" rel="noopener noreferrer">
-          Open link
+          {linkText}
           <ArrowUpRight size={15} aria-hidden="true" />
         </a>
       ) : (
@@ -25,6 +25,15 @@ function ProjectLink({ label, url, unavailableMessage }) {
       )}
     </div>
   )
+}
+
+function isValidExternalUrl(url) {
+  try {
+    const parsedUrl = new URL(url)
+    return parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:'
+  } catch {
+    return false
+  }
 }
 
 function ProjectModal({ project, onClose }) {
@@ -51,6 +60,7 @@ function ProjectModal({ project, onClose }) {
   }, [])
 
   const screenshots = project.screenshots.filter(Boolean)
+  const hasLiveUrl = isValidExternalUrl(project.liveUrl)
 
   function closeFromBackdrop(event) {
     if (event.target === dialogRef.current) {
@@ -80,6 +90,17 @@ function ProjectModal({ project, onClose }) {
         <div>
           <p>PROJECT {project.number}</p>
           <h2 id="project-modal-title">{project.title}</h2>
+          {project.subtitle && (
+            <p className="project-modal-subtitle">{project.subtitle}</p>
+          )}
+          {project.status && (
+            <span
+              className="project-status"
+              aria-label={`Project status: ${project.status}`}
+            >
+              {project.status}
+            </span>
+          )}
         </div>
         <button
           className="project-modal-close"
@@ -112,7 +133,7 @@ function ProjectModal({ project, onClose }) {
               <p>{project.overview || 'Details coming soon'}</p>
             </ProjectDetail>
 
-            <ProjectDetail title="Key features">
+            <ProjectDetail title="Implemented features">
               {project.features.length > 0 ? (
                 <ul className="project-detail-list">
                   {project.features.map((feature) => (
@@ -125,6 +146,16 @@ function ProjectModal({ project, onClose }) {
                 </p>
               )}
             </ProjectDetail>
+
+            {project.plannedFeatures.length > 0 && (
+              <ProjectDetail title="Planned features">
+                <ul className="project-detail-list">
+                  {project.plannedFeatures.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+              </ProjectDetail>
+            )}
 
             <ProjectDetail title="Technologies used">
               {project.technologies.length > 0 ? (
@@ -140,9 +171,11 @@ function ProjectModal({ project, onClose }) {
               )}
             </ProjectDetail>
 
-            <ProjectDetail title="My contribution">
-              <p>{project.contribution || 'Details coming soon'}</p>
-            </ProjectDetail>
+            {project.contribution && (
+              <ProjectDetail title="My contribution">
+                <p>{project.contribution}</p>
+              </ProjectDetail>
+            )}
           </div>
         </div>
 
@@ -164,15 +197,19 @@ function ProjectModal({ project, onClose }) {
 
         <section className="project-modal-links" aria-label="Project links">
           <ProjectLink
-            label="GitHub repository"
+            label="GitHub source code"
+            linkText="View source code"
             url={project.githubUrl}
             unavailableMessage="Repository unavailable"
           />
-          <ProjectLink
-            label="Live project"
-            url={project.liveUrl}
-            unavailableMessage="Live project unavailable"
-          />
+          {hasLiveUrl && (
+            <ProjectLink
+              label="Live demo"
+              linkText="Visit live demo"
+              url={project.liveUrl}
+              unavailableMessage="Live project unavailable"
+            />
+          )}
         </section>
       </div>
     </dialog>
