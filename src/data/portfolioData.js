@@ -128,6 +128,69 @@ export const portfolioData = {
     'Creative Thinking',
     'Adaptability',
   ],
+  education: [
+    {
+      id: 'bachelor-information-technology',
+      icon: 'graduation',
+      degree: 'Bachelor of Information Technology (BIT)',
+      institution: 'Model Institute of Technology',
+      academicLevel: 'Third Year',
+      startYear: '',
+      endYear: '',
+      status: 'Currently Pursuing',
+      location: 'Nepal',
+      description:
+        'Developing my knowledge in software development, information technology, and practical problem-solving.',
+      achievements: [],
+    },
+    {
+      id: 'higher-secondary-education',
+      icon: 'school',
+      degree: 'Higher Secondary Education (+2)',
+      institution: 'Kathmandu Model College (KMC)',
+      academicLevel: '',
+      startYear: '',
+      endYear: '',
+      status: 'Completed',
+      location: 'Nepal',
+      description:
+        'Built the academic foundation for my higher education and continued learning journey.',
+      achievements: [],
+    },
+  ],
+  currentlyLearning: [
+    {
+      id: 'python',
+      title: 'Python',
+      description: 'Strengthening my programming and problem-solving skills.',
+      icon: 'code2',
+    },
+    {
+      id: 'full-stack-development',
+      title: 'Full-Stack Development',
+      description: 'Exploring how complete web applications are built.',
+      icon: 'layers',
+    },
+    {
+      id: 'ui-ux-figma',
+      title: 'UI/UX & Figma',
+      description: 'Learning to design intuitive digital experiences.',
+      icon: 'figma',
+    },
+    {
+      id: 'personal-projects',
+      title: 'Personal Projects',
+      description: 'Turning creative ideas into practical applications.',
+      icon: 'rocket',
+    },
+    {
+      id: 'exploring-new-technologies',
+      title: 'Exploring New Technologies',
+      description:
+        'Staying curious, experimenting, and discovering new possibilities in technology.',
+      icon: 'compass',
+    },
+  ],
   projects: [
     {
       id: 'hangouthub',

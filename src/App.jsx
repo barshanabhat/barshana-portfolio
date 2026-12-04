@@ -2,6 +2,8 @@ import Navbar from './components/Navbar.jsx'
 import SectionHeading from './components/ui/SectionHeading.jsx'
 import useTheme from './hooks/useTheme.js'
 import About from './sections/About.jsx'
+import CurrentlyLearning from './sections/CurrentlyLearning.jsx'
+import Education from './sections/Education.jsx'
 import Experience from './sections/Experience.jsx'
 import Hero from './sections/Hero.jsx'
 import Projects from './sections/Projects.jsx'
@@ -37,6 +39,13 @@ function App() {
 
             if (href === '#experience') {
               return <Experience key={href} />
+            }
+
+            if (href === '#education') {
+              return [
+                <Education key={href} />,
+                <CurrentlyLearning key="currently-learning" />,
+              ]
             }
 
             return (
